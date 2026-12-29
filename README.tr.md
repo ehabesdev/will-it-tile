@@ -21,11 +21,11 @@ nedenini çizer. Kopyaları döndürmek de ters çevirmek de serbesttir. (*Will 
 
 | Evet, kaplar | Hayır, kaplamaz |
 | :---: | :---: |
-| <img src="docs/yes.gif" width="410" alt="Ördek biçimli iki karo bir desen oluşturuyor; desen tekrar ederek bütün zemini kaplıyor."> | <img src="docs/no.tr.gif" width="410" alt="Denizatı biçimli karonun çevresine dört halka diziliyor, beşinci halkada açık yerler kalıyor."> |
-| Küçük bir desen her yöne tekrar eder.<br>Yan yana koydukça zemin dolar. | Kopyalar şeklin çevresine halka halka dizilir,<br>ta ki bir halka kapanmayana kadar. Bunda dört halka oluyor. |
+| <img src="docs/yes.gif" width="390" alt="Ördek biçimli iki karo bir desen oluşturuyor; desen tekrar ederek bütün zemini kaplıyor."> | <img src="docs/no.tr.gif" width="390" alt="Denizatı biçimli karonun çevresine dört halka diziliyor, beşinci halkada açık yerler kalıyor."> |
+| Küçük bir desen her yöne tekrar eder.<br>Yan yana koydukça zemin dolar. | Kopyalar şeklin çevresine halka halka dizilir.<br>Bu şekilde beşinci halka kapanmıyor. |
 
-Tamamlanan halka sayısına şeklin **Heesch sayısı** denir. Bilinen en büyüğü 6. 7 halkaya ulaşıp yine de zemini kaplamayan bir
-şekil var mı? Kimse bilmiyor.
+Tamamlanan halka sayısına şeklin **Heesch sayısı** denir. Bilinen en büyüğü 6. Acaba 7 halkaya ulaşıp yine de zemini
+kaplamayan bir şekil var mı? Kimse bilmiyor.
 
 ## Birini dene
 
@@ -52,10 +52,10 @@ Bir şekle tıkla, sitede açılsın. Sonra bir hücre ekle ya da sil; tek bir h
 ## Nasıl karar veriyor
 
 ```mermaid
-flowchart LR
-    shape(["Senin şeklin"]) --> pattern{"Birkaç kopyadan<br>tekrar eden bir<br>desen oluyor mu?"}
+flowchart TB
+    shape(["Senin şeklin"]) --> pattern{{"Birkaç kopyadan tekrar eden bir desen oluyor mu?"}}
     pattern -- "evet" --> tiles(["EVET<br>kanıtı desenin kendisi"])
-    pattern -- "bulunamadı" --> ring{"Bir tam halka<br>daha diziliyor mu?"}
+    pattern -- "bulunamadı" --> ring{{"Bir tam halka daha diziliyor mu?"}}
     ring -- "evet, daha büyük<br>desenlere geç" --> pattern
     ring -- "hayır" --> finite(["HAYIR<br>tam halkalar sayılır"])
 ```
@@ -107,16 +107,17 @@ TypeScript ile, hazır bir arayüz kütüphanesi kullanılmadan yazıldı. Çal�
 her şeyi tek dosyaya toplar.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph page["Sayfa (src/ui)"]
+        direction LR
         board["Çizim tahtası"] --> state["Durum ve sözler"] --> floor["Zemin resmi"]
     end
     subgraph worker["Web Worker (src/worker.ts)"]
-        engine["Motor (src/engine)<br>desenler ve halkalar"] --> check["Geometri denetimi"]
-        engine <--> solver["CaDiCaL<br>(WebAssembly)"]
+        direction LR
+        solver["CaDiCaL<br>(WebAssembly)"] <--> engine["Motor (src/engine)<br>desenler ve halkalar"] --> check["Geometri denetimi"]
     end
-    state -- "hücreler" --> engine
-    check -- "cevap" --> state
+    page -- "hücreler" --> worker
+    worker -- "cevap" --> page
 ```
 
 | Klasör | Ne yapar |

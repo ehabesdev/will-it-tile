@@ -21,7 +21,7 @@ and draws the reason. Copies may be turned and flipped over.
 
 | Yes, they can | No, they can't |
 | :---: | :---: |
-| <img src="docs/yes.gif" width="410" alt="Two duck-shaped tiles form a pattern that repeats until the whole floor is covered."> | <img src="docs/no.en.gif" width="410" alt="Four rings of copies are laid around a seahorse-shaped tile; the fifth ring leaves spots open."> |
+| <img src="docs/yes.gif" width="390" alt="Two duck-shaped tiles form a pattern that repeats until the whole floor is covered."> | <img src="docs/no.en.gif" width="390" alt="Four rings of copies are laid around a seahorse-shaped tile; the fifth ring leaves spots open."> |
 | A small pattern repeats in every direction.<br>Keep laying it and the floor fills up. | Copies fit around the shape ring by ring,<br>until a ring can't be closed. This one gets four. |
 
 The number of full rings is the shape's **Heesch number**. The highest one known is 6. Is there a shape that reaches 7 and
@@ -52,10 +52,10 @@ Click a shape to open it on the site. Then add or remove a cell: a single one ca
 ## How it decides
 
 ```mermaid
-flowchart LR
-    shape(["Your shape"]) --> pattern{"Does a small group<br>of copies repeat?"}
+flowchart TB
+    shape(["Your shape"]) --> pattern{{"Does a small group of copies repeat?"}}
     pattern -- "yes" --> tiles(["YES<br>the pattern is the proof"])
-    pattern -- "not found" --> ring{"Can one more<br>full ring be laid?"}
+    pattern -- "not found" --> ring{{"Can one more full ring be laid?"}}
     ring -- "yes, so try<br>larger groups" --> pattern
     ring -- "no" --> finite(["NO<br>the full rings are counted"])
 ```
@@ -106,16 +106,17 @@ npm run verify -- --wide 2       # the same, but gentle on the computer: two job
 TypeScript without a framework, a single runtime dependency (the solver), and a build that packs everything into one file.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph page["Page (src/ui)"]
+        direction LR
         board["Drawing board"] --> state["State and texts"] --> floor["Floor picture"]
     end
     subgraph worker["Web Worker (src/worker.ts)"]
-        engine["Engine (src/engine)<br>patterns and rings"] --> check["Geometry check"]
-        engine <--> solver["CaDiCaL<br>(WebAssembly)"]
+        direction LR
+        solver["CaDiCaL<br>(WebAssembly)"] <--> engine["Engine (src/engine)<br>patterns and rings"] --> check["Geometry check"]
     end
-    state -- "cells" --> engine
-    check -- "answer" --> state
+    page -- "cells" --> worker
+    worker -- "answer" --> page
 ```
 
 | Folder | What it does |
