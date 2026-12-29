@@ -35,4 +35,4 @@ Three things should stay true:
   npm run known                    # refreshes the stored results of the ready-made shapes
   ```
 
-Contributions are published under the [MIT license](../LICENSE).
+Contributions are published under the [MIT license](https://github.com/ehabesdev/will-it-tile/blob/main/LICENSE).
