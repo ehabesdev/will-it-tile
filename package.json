@@ -1,0 +1,32 @@
+{
+  "name": "will-it-tile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Draw a shape: can its copies cover a floor with no gaps? If not, how many rings of copies fit around it (its Heesch number)? Runs entirely in the browser.",
+  "license": "MIT",
+  "author": "ehabesdev",
+  "homepage": "https://ehabesdev.github.io/will-it-tile/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ehabesdev/will-it-tile.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "known": "node scripts/known.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "verify": "node scripts/verify.ts"
+  },
+  "dependencies": {
+    "cadical-wasm": "0.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

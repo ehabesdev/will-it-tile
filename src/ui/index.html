@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{site}}preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-.5 -1 7 7'%3E%3Cpath d='M1 0H3V3H5V2H6V4H5V5H1V2H0V1H1Z' fill='%232145a0' stroke='%232145a0' stroke-width='.3' stroke-linejoin='round'/%3E%3Ccircle cx='1.6' cy='.7' r='.35' fill='%23fff'/%3E%3C/svg%3E">
+<style>{{style}}</style>
+</head>
+<body>
+
+<header class="top">
+  <p class="brand"><svg class="ring-0" viewBox="-.1 -.1 6.2 5.2" aria-hidden="true"><path class="rim" d="M1 0H3V3H5V2H6V4H5V5H1V2H0V1H1Z"/><path class="body" d="M1.3.3H2.7V3.3H5.3V2.3H5.7V3.7H4.7V4.7H1.3V1.7H.3V1.3H1.3Z"/><circle class="eye" cx="1.85" cy=".9" r=".3"/></svg><span data-t="title"></span></p>
+  <a class="more" href="#about" data-t="about"></a>
+  <fieldset class="langs"><legend class="unseen" data-t="language"></legend>
+    <label title="Türkçe"><input type="radio" name="lang" value="tr"><span lang="tr" aria-label="Türkçe">TR</span></label>
+    <label title="English"><input type="radio" name="lang" value="en" checked><span lang="en" aria-label="English">EN</span></label>
+  </fieldset>
+</header>
+
+<main>
+<noscript><p class="ask">This page needs JavaScript.<br><span lang="tr">Bu sayfanın çalışması için tarayıcında JavaScript açık olmalı.</span></p></noscript>
+<section class="tool bare-floor no-result" data-label="tool">
+  <div class="ask">
+    <h1 data-t="question"></h1>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <div class="desk">
+    <fieldset class="tabs"><legend class="unseen" data-t="grid"></legend>
+      <label><input type="radio" name="grid" value="omino" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h17v17h-17z"/></svg><span data-t="omino"></span></label>
+      <label><input type="radio" name="grid" value="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 20.8 6.9V17.1L12 22.2 3.2 17.1V6.9z"/></svg><span data-t="hex"></span></label>
+      <label><input type="radio" name="grid" value="iamond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22.4 21H1.6z"/></svg><span data-t="iamond"></span></label>
+    </fieldset>
+    <div class="paper">
+      <svg id="board" tabindex="0" role="application" data-label="board"></svg>
+      <div class="edit" role="group" data-label="edit">
+        <button type="button" data-do="undo" data-label="undo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5 4 9.5 8.5 14M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3"/></svg><span data-t="undo"></span></button>
+        <button type="button" data-do="redo" data-label="redo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5 20 9.5 15.5 14M19.5 9.5H10a5.5 5.5 0 0 0 0 11h3"/></svg><span data-t="redo"></span></button>
+        <button type="button" data-do="rotate" data-label="rotate"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.8 3v4.2h-4.2"/></svg><span data-t="rotate"></span></button>
+        <button type="button" data-do="flip" data-label="flip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2.5 3"/><path d="M8.5 6.5v11H3zM15.5 6.5v11H21z"/></svg><span data-t="flip"></span></button>
+        <button type="button" data-do="clear" data-label="clear"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5 7.5 20h9l1-13.5"/></svg><span data-t="clear"></span></button>
+        <button type="button" data-do="random" data-label="random"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.7 8.7h.01M15.3 8.7h.01M12 12h.01M8.7 15.3h.01M15.3 15.3h.01" stroke-width="2.6"/></svg><span data-t="random"></span></button>
+      </div>
+    </div>
+    <p class="unseen" id="cursor" aria-live="polite"></p>
+  </div>
+
+  <div class="answer">
+    <h2 class="verdict" id="title"></h2>
+    <p class="reason"><span id="reason"></span> <a id="why" href="#sure" data-t="why" hidden></a></p>
+    <div class="run" id="run" hidden><button type="button" data-do="run"></button><span id="elapsed"></span></div>
+    <p class="unseen" id="said" aria-live="polite"></p>
+  </div>
+
+  <div class="view">
+    <fieldset class="tabs steps" id="steps"></fieldset>
+    <div class="stage">
+      <svg id="floor" role="img"></svg>
+      <p class="bare" data-t="bare"></p>
+      <div class="zoom" role="group" data-label="zoom">
+        <button type="button" data-zoom="in" data-label="in"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+        <button type="button" data-zoom="out" data-label="out"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+        <button type="button" data-zoom="fit" data-label="fit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4"/></svg></button>
+      </div>
+    </div>
+    <div class="poses" id="poses"></div>
+  </div>
+
+  <div class="save">
+    <div><button type="button" data-do="png"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg><span data-t="png"></span></button><button type="button" data-do="svg" data-label="svgLong" data-t="svg"></button></div>
+    <button type="button" data-do="link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg><span data-t="link"></span></button>
+  </div>
+</section>
+
+<section class="samples" data-label="examples">
+  <div><h2 data-t="covers"></h2><div class="shelf" id="covers"></div></div>
+  <div><h2 data-t="fails"></h2><div class="shelf" id="fails"></div></div>
+</section>
+
+<section class="about" id="about" data-label="about" tabindex="-1">
+  <div class="topic">
+    <div><h2 data-t="coverHead"></h2><p data-t="cover1"></p><p data-t="cover2"></p></div>
+    <div><div class="rules" id="rules"></div><figure id="figure-slide"></figure></div>
+  </div>
+  <div class="topic">
+    <div><h2 data-t="ringHead"></h2><p data-t="ring1"></p><p data-t="ring2"></p></div>
+    <figure class="growing" id="figure-rings"></figure>
+  </div>
+  <div class="topic">
+    <div><h2 data-t="recordHead"></h2><p data-t="record1"></p><p data-t="record2"></p></div>
+    <figure id="figure-record"></figure>
+  </div>
+  <div class="topic" id="sure" tabindex="-1">
+    <div><h2 data-t="sureHead"></h2><p data-t="sure1"></p><p data-t="sure2"></p><p id="pairs-text"></p><p id="solver-text"></p></div>
+    <figure id="figure-sure"></figure>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p data-t="privacy"></p>
+  <a href="https://github.com/ehabesdev/will-it-tile" data-t="source"></a>
+</footer>
+
+<script>{{script}}</script>
+<!--
+{{licences}}
+-->
+</body>
+</html>
