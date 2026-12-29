@@ -1,0 +1,25 @@
+name: Something is wrong
+description: A wrong answer, a button that doesn't work, a picture that looks off
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: English and Turkish are both fine. *Türkçe de yazabilirsin.*
+  - type: input
+    id: link
+    attributes:
+      label: Link to the shape
+      description: Press "Copy link" on the site and paste it here. The link contains your drawing.
+      placeholder: https://ehabesdev.github.io/will-it-tile/#h=s.i.1
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: If the answer is wrong, how can you tell? A sketch or a screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox on Windows, Safari on an iPhone, ...

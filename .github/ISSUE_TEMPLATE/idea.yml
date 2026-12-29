@@ -1,0 +1,17 @@
+name: Idea
+description: Something the site could do, or do better
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: English and Turkish are both fine. *Türkçe de yazabilirsin.*
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What would you use it for?
