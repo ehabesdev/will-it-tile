@@ -7,6 +7,7 @@
 [![Site](https://github.com/ehabesdev/will-it-tile/actions/workflows/site.yml/badge.svg)](https://github.com/ehabesdev/will-it-tile/actions/workflows/site.yml)
 [![Sürüm](https://img.shields.io/github/v/release/ehabesdev/will-it-tile?color=2144a2&label=s%C3%BCr%C3%BCm)](https://github.com/ehabesdev/will-it-tile/releases/latest)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-27928f)](LICENSE)
+[![Görüntülenme](https://hits.sh/github.com/ehabesdev/will-it-tile.svg?label=g%C3%B6r%C3%BCnt%C3%BClenme&color=6c4577)](https://hits.sh/github.com/ehabesdev/will-it-tile/)
 
 **[Siteyi aç](https://ehabesdev.github.io/will-it-tile/)** · [İndir](https://github.com/ehabesdev/will-it-tile/releases/latest) · [English](README.md)
 
